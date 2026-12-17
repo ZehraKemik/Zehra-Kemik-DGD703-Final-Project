@@ -5,6 +5,7 @@ public class MainMenuController : MonoBehaviour
 {
     [SerializeField] private string gameSceneName = "Game";
     [SerializeField] private float loadDelay = 0.3f;
+    [SerializeField] private SettingsPanel settingsPanel;
 
     public void Play()
     {
@@ -13,7 +14,14 @@ public class MainMenuController : MonoBehaviour
 
     public void OpenSettings()
     {
-        Debug.Log("Settings screen will be added later.");
+        if (settingsPanel != null)
+        {
+            settingsPanel.Open();
+        }
+        else
+        {
+            Debug.Log("Settings panel is not assigned.");
+        }
     }
 
     public void Quit()
@@ -33,7 +41,7 @@ public class MainMenuController : MonoBehaviour
         }
         else
         {
-            Debug.Log("Game scene is not created yet.");
+            Debug.Log("Game scene is not in the build settings.");
         }
     }
 }

@@ -51,9 +51,9 @@ Assets/
 ## 7. Screen List
 | # | Screen | What's on it | Goes to | Status |
 |---|------------------|------------|----------|----------|
-| 1 | Splash | Logo, loading bar | Main Menu (auto) | Planned |
+| 1 | Splash | Logo, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Title, Play, Settings, Quit | Game, Settings | In Unity |
-| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Planned |
+| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
 | 4 | Game HUD | Score, time, lives, Pause button | Pause, Game Over | Planned |
 | 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Planned |
 | 6 | Game Over / Win | Result, score, Restart, Main Menu | Game, Main Menu | Planned |
@@ -65,20 +65,29 @@ Status: Planned / Wireframed / In Unity / Done
 |---|----------|---------|-----------|---------------|----------|
 | 1 | Main Menu buttons | Punch scale | Click | DOPunchScale | Done |
 | 2 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
-| 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | Planned |
-| 4 | Score text | Pop | Score changes | DOPunchScale | Planned |
-| 5 | Game Over panel | Scale in + fade | Game ends | DOScale, DOFade | Planned |
-| 6 | Lives icons | Shake | Life lost | DOShakePosition | Planned |
+| 3 | Splash logo | Scale up + fade in | Scene start | DOScale (OutBack), DOFade | Done |
+| 4 | Splash bar | Fill, then punch when full | After logo | DOFillAmount, DOPunchScale | Done |
+| 5 | Splash screen | Fade out, then Main Menu opens | Bar full | DOFade | Done |
+| 6 | Settings panel | Pop + fade in; faster fade/shrink on close | Settings / Back click | DOScale (OutBack, InQuad), DOFade | Done |
+| 7 | Score text | Pop | Score changes | DOPunchScale | Planned |
+| 8 | Game Over panel | Scale in + fade | Game ends | DOScale, DOFade | Planned |
+| 9 | Lives icons | Shake | Life lost | DOShakePosition | Planned |
 
 ## 9. Playtest
-(Filled in class on 17 December.)
-- Tester:
-- What confused them:
-- What they liked:
-- What I changed after the test:
+I could not attend class on 17 December, so I ran the playtest remotely: I sent a screen recording of the game (Splash, Main Menu, Settings) to three classmates and asked for their feedback by message.
+
+| Tester | What confused / bothered them | What they liked |
+|---|---|---|
+| Zeynep Akbayır | Did not like the orange and green colour mix on the loading screen | Loved the green colour |
+| Beyza Özbek | Did not like that the loading bar moved in visible steps (pixel by pixel) | Liked it and found it successful |
+| Ilgın Gülünay | Found nothing she disliked | Liked it overall |
+
+What I changed after the test:
+- Loading bar colours: the orange fill on a cream bar clashed with the green style. The fill is now leaf green (#A8D5A2) on a dark green track (#1F4036), matching the palette.
+- Loading bar movement: the fill now uses a constant (Linear) speed instead of speeding up and slowing down, to look smoother.
 
 ## 10. AI Use
-- Claude (Anthropic): helped with GitHub/Unity repository setup, drafted the first version of this README, and drafted the DOTween scripts `ButtonPunch.cs` and `TitleBreathe.cs`.
+- Claude (Anthropic): helped with GitHub/Unity repository setup, drafted the first version of this README, drafted the DOTween scripts `ButtonPunch.cs` and `TitleBreathe.cs`, and wrote the Stage 2 scripts `SplashController.cs`, `SettingsPanel.cs`, `SceneLoader.cs` and the editor builder `SplashSettingsBuilder.cs`. The playtest feedback comes from my classmates; the fixes were applied with Claude's help.
 
 ## 11. Credits & Licences
 - DOTween (Demigiant): https://dotween.demigiant.com/ , free version, used under the DOTween licence
